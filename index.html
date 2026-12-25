@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krishi Mitra | Smart Farmer Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">🌱</span>
+      <div>
+        <h2>Krishi Mitra</h2>
+        <small>Smart Farmer Assistant</small>
+      </div>
+    </div>
+
+    <p class="menu-label">MAIN MENU</p>
+
+    <nav>
+      <button class="nav-btn active" onclick="showPage('home',this)">▦ Dashboard</button>
+      <button class="nav-btn" onclick="showPage('scheduler',this)">▣ Crop Scheduler</button>
+      <button class="nav-btn" onclick="showPage('expenses',this)">₹ Expense Tracker</button>
+      <button class="nav-btn" onclick="showPage('irrigation',this)">💧 Irrigation Planner</button>
+      <button class="nav-btn" onclick="showPage('guide',this)">🌾 Crop Care Guide</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="help-card">
+        <span>🌿</span>
+        <h3>Grow Better!</h3>
+        <p>Manage your farm smartly with Krishi Mitra.</p>
+      </div>
+      <small>© 2026 Krishi Mitra</small>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <h2 id="pageTitle">Dashboard</h2>
+        <p>Your farming activities at a glance</p>
+      </div>
+      <div class="profile">
+        <div class="avatar">👨‍🌾</div>
+        <div>
+          <strong>Farmer</strong>
+          <small>Farm Manager</small>
+        </div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section id="home" class="page active">
+
+      <div class="welcome">
+        <div>
+          <span class="welcome-tag">SMART AGRICULTURE</span>
+          <h1>Welcome to Krishi Mitra!</h1>
+          <p>Your farm, your plan, your progress.</p>
+        </div>
+        <div class="welcome-icon">🌾</div>
+      </div>
+
+      <h3 class="section-title">Farm Overview</h3>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon green">📋</div>
+          <p>Total Tasks</p>
+          <h2 id="taskCount">0</h2>
+          <small>Farming activities</small>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon orange">💰</div>
+          <p>Total Expenses</p>
+          <h2 id="expenseTotal">₹0</h2>
+          <small>Recorded expenses</small>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon blue">💧</div>
+          <p>Watering Records</p>
+          <h2 id="waterCount">0</h2>
+          <small>Irrigation history</small>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon purple">📈</div>
+          <p>Farm Balance</p>
+          <h2 id="balance">₹0</h2>
+          <small>Income minus expenses</small>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="panel">
+          <div class="panel-heading">
+            <h3>Upcoming Farm Tasks</h3>
+            <button class="text-btn" onclick="showPage('scheduler')">View all →</button>
+          </div>
+          <div id="recentTasks">
+            <p class="empty">No tasks added yet.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Quick Actions</h3>
+          <div class="quick-actions">
+            <button onclick="showPage('scheduler')">➕ Add Farm Task</button>
+            <button onclick="showPage('expenses')">💰 Add Expense</button>
+            <button onclick="showPage('irrigation')">💧 Add Water Record</button>
+            <button onclick="showPage('guide')">🌱 Explore Crop Guide</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel about">
+        <h3>About Krishi Mitra</h3>
+        <p>Krishi Mitra is a farmer-support web application designed to simplify daily farming activities through crop scheduling, expense tracking, irrigation records and crop-care information.</p>
+      </div>
+    </section>
+
+    <!-- CROP SCHEDULER -->
+    <section id="scheduler" class="page">
+      <div class="page-intro">
+        <h1>Crop Task Scheduler 📅</h1>
+        <p>Organize your farming activities and manage deadlines.</p>
+      </div>
+
+      <div class="panel">
+        <h3>Add New Farming Task</h3>
+        <form onsubmit="addTask(event)">
+          <label>Crop Name</label>
+          <input id="crop" placeholder="Example: Rice" required>
+
+          <label>Farming Activity</label>
+          <input id="task" placeholder="Example: Watering" required>
+
+          <label>Task Date</label>
+          <input id="taskDate" type="date" required>
+
+          <button class="primary-btn" type="submit">+ Add Task</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3>My Farming Tasks</h3>
+        <div id="taskList"></div>
+      </div>
+    </section>
+
+    <!-- EXPENSE TRACKER -->
+    <section id="expenses" class="page">
+      <div class="page-intro">
+        <h1>Expense Tracker 💰</h1>
+        <p>Keep track of your farm expenses and income.</p>
+      </div>
+
+      <div class="panel">
+        <h3>Add Farm Expense</h3>
+        <form onsubmit="addExpense(event)">
+          <label>Expense Name</label>
+          <input id="expenseName" placeholder="Seeds, Fertilizer, Labour..." required>
+
+          <label>Amount (₹)</label>
+          <input id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="Enter amount" required>
+
+          <button class="primary-btn" type="submit">+ Add Expense</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3>Expense Records</h3>
+        <div id="expenseList"></div>
+        <h3 id="totalDisplay">Total Expenses: ₹0</h3>
+      </div>
+
+      <div class="panel">
+        <h3>Crop Sale Income</h3>
+        <form onsubmit="saveIncome(event)">
+          <label>Total Sale Income (₹)</label>
+          <input id="income" type="number" min="0" step="0.01" placeholder="Enter income" required>
+          <button class="primary-btn" type="submit">Save Income</button>
+        </form>
+        <h3 id="profitDisplay">Farm Balance: ₹0</h3>
+      </div>
+
+      <div class="panel">
+        <h3>Expense Analysis</h3>
+        <div id="expenseChart"></div>
+      </div>
+    </section>
+
+    <!-- IRRIGATION -->
+    <section id="irrigation" class="page">
+      <div class="page-intro">
+        <h1>Irrigation Planner 💧</h1>
+        <p>Maintain your watering schedule and soil observations.</p>
+      </div>
+
+      <div class="panel">
+        <h3>Add Irrigation Record</h3>
+        <form onsubmit="addWater(event)">
+          <label>Crop Name</label>
+          <input id="waterCrop" placeholder="Enter crop name" required>
+
+          <label>Watering Date</label>
+          <input id="waterDate" type="date" required>
+
+          <label>Soil Moisture Observation</label>
+          <select id="moisture" required>
+            <option value="">Select observation</option>
+            <option>Dry</option>
+            <option>Moderate</option>
+            <option>Wet</option>
+          </select>
+
+          <button class="primary-btn" type="submit">Save Irrigation Record</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3>Irrigation History</h3>
+        <div id="waterList"></div>
+      </div>
+    </section>
+
+    <!-- CROP GUIDE -->
+    <section id="guide" class="page">
+      <div class="page-intro">
+        <h1>Crop Care Guide 🌱</h1>
+        <p>Learn basic information about common crops.</p>
+      </div>
+
+      <div class="crop-grid">
+        <div class="crop-card">
+          <div class="crop-image rice">🌾</div>
+          <h3>Rice</h3>
+          <p>Monitor water conditions, crop growth and common pest problems.</p>
+          <span>Crop Type: Cereal</span>
+        </div>
+
+        <div class="crop-card">
+          <div class="crop-image tomato">🍅</div>
+          <h3>Tomato</h3>
+          <p>Monitor soil moisture, plant health and signs of disease.</p>
+          <span>Crop Type: Vegetable</span>
+        </div>
+
+        <div class="crop-card">
+          <div class="crop-image ragi">🌿</div>
+          <h3>Ragi</h3>
+          <p>Observe crop development, soil conditions and pest activity.</p>
+          <span>Crop Type: Millet</span>
+        </div>
+
+        <div class="crop-card">
+          <div class="crop-image corn">🌽</div>
+          <h3>Maize</h3>
+          <p>Monitor crop growth, soil conditions and irrigation needs.</p>
+          <span>Crop Type: Cereal</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Important Note</h3>
+        <p>This guide provides general educational information. Consult local agricultural experts for crop-specific recommendations.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Krishi Mitra | Smart Solutions for Better Farming 🌱</p>
+    </footer>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
